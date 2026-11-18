@@ -1,0 +1,51 @@
+manifestVersion: 1
+id: meegosgift-treader-weibo
+name: Treader Weibo
+tagline: 微博内容服务器：不登录拉取关注和热门图文微博，处理成墨水屏灰度图
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/weibo.png
+category: social
+version: "latest"
+port: 18092
+description: >-
+  在服务器上不登录微博（无头浏览器生成访客身份，也可以填 Cookie），定时拉取你关注的人和热门的图文微博，
+  长微博补全文，图片转成墨水屏能直接显示的灰度图，给小纸 Pico 的微博标签和 weibo 安卓 App 来取。
+  关注名单和 weiboX 用同一个 WebDAV 备份，可以互相恢复。只读，带视频的微博不收。
+
+
+  使用 / Usage:
+
+  1. 打开本应用，第一次进入时设置面板密码（至少 8 位）。
+
+  2. 面板「关注」里按 UID、主页链接或昵称添加，或在「设置 → WebDAV 备份」从 weiboX 的备份恢复。
+
+  3. 设备地址填 http://umbrel.local:18092（或局域网 IP:18092），令牌在「设备与外网」里。外网用面板里的
+  Cloudflare 隧道（路径 ^/api/device/，URL localhost:8092）。不要把端口映射到公网。
+
+  4. 微博要求验证时拉取会自动暂停，到「验证」页在浏览器画面上拖动滑块。
+
+
+  注意 / Notes:
+
+  - 仅支持 x86_64 (amd64)；镜像约 2 GB，需至少 1 GB 空闲内存。
+
+  - 不要和 WeiboX 在同一出口 IP 上用很密的频率同时跑。
+
+  - 忘记面板密码：删除 ~/umbrel/app-data/meegosgift-treader-weibo/data/auth.json 后重启应用。
+
+
+  Without signing in, fetches posts from followed users and the hot list on a
+  schedule and serves e-ink grayscale images to the Read Pico. Device address:
+  http://umbrel.local:18092. amd64 only.
+releaseNotes: >-
+  Initial release in the MeegosGift App Store (ghcr.io/bidabrain/treader-weibo:latest).
+developer: bidabrain
+website: https://github.com/bidabrain/treader-eink
+submitter: meegosgift
+submission: https://github.com/bidabrain/meegos-umbrel-app-store
+repo: https://github.com/bidabrain/treader-eink
+support: https://github.com/bidabrain/treader-eink/issues
+gallery: []
+dependencies: []
+path: ""
+defaultUsername: ""
+deterministicPassword: false

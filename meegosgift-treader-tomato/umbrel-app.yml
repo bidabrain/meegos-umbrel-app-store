@@ -1,0 +1,45 @@
+manifestVersion: 1
+id: meegosgift-treader-tomato
+name: Treader Tomato
+tagline: 番茄小说下载服务器（带面板），给小纸 Pico 和番茄安卓 App 用
+icon: https://raw.githubusercontent.com/zhongbai2333/Tomato-Novel-Downloader/HEAD/img/Tomato-downloader.png
+category: media
+version: "latest"
+port: 18423
+description: >-
+  把官方 Tomato-Novel-Downloader 和 treader 面板打包在一起：在网页面板里看下载器状态、管理设备密码、
+  开启 Cloudflare 隧道外网访问。小纸 Pico 的番茄标签和番茄安卓 App 都连它，接口和直接用官方下载器
+  完全一样。下载器自己的网页（搜书、下载、书库、设置）在面板里点「打开番茄下载器网页」。
+
+
+  使用 / Usage:
+
+  1. 打开本应用，第一次进入时设置面板密码（至少 8 位）。
+
+  2. 面板「设备与外网」里有地址和设备密码。设备：设置 → 内容来源 → 番茄小说 → 番茄服务器，地址填
+  http://umbrel.local:18423（或局域网 IP:18423），密码填设备密码；番茄安卓 App 同样填写。
+
+  3. 外网访问用面板里的快速隧道或隧道令牌（公共主机名 URL 填 localhost:18423）。不要把 18423 映射到公网。
+
+
+  书存在 ~/umbrel/app-data/meegosgift-treader-tomato/data/downloader/books。
+  忘记面板密码：删除 ~/umbrel/app-data/meegosgift-treader-tomato/data/hub/auth.json 后重启应用。仅支持 x86_64 (amd64)。
+
+
+  Official Tomato novel downloader plus the treader panel (device password,
+  Cloudflare tunnel). Point the Read Pico or the Tomato Android app to
+  http://umbrel.local:18423. Set the panel password on first visit. amd64 only.
+releaseNotes: >-
+  Initial release in the MeegosGift App Store (ghcr.io/bidabrain/treader-tomato:latest
+  + zhongbai233/tomato-novel-downloader-webui:v2.4.18-musl).
+developer: bidabrain
+website: https://github.com/bidabrain/treader-eink
+submitter: meegosgift
+submission: https://github.com/bidabrain/meegos-umbrel-app-store
+repo: https://github.com/bidabrain/treader-eink
+support: https://github.com/bidabrain/treader-eink/issues
+gallery: []
+dependencies: []
+path: ""
+defaultUsername: ""
+deterministicPassword: false
