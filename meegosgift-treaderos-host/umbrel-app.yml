@@ -1,0 +1,55 @@
+manifestVersion: 1
+id: meegosgift-treaderos-host
+name: TreaderOS Host
+tagline: TreaderOS 墨水屏设备的应用宿主：替设备联网、登录、转图、打包
+icon: https://bidabrain.github.io/treaderos/img/icon.png
+category: media
+version: "latest"
+port: 18090
+description: >-
+  TreaderOS 设备上的联网应用（番茄、微信读书、小红书、微博、X、WEBTOON、虎扑、贴吧、Joplin、Immich 等）
+  需要在你自己的服务器上跑一个「宿主」：它替设备联网、登录、转图、打包，设备只和它说话。宿主镜像自带
+  Chromium、noVNC 远程画面和 Cloudflare 隧道 / Tailscale Funnel 外网访问；本应用还一起运行官方番茄
+  下载器，给「番茄书库」应用用。只看卡上的书和漫画不需要宿主。
+
+
+  使用 / Usage:
+
+  1. 打开本应用（面板在 /panel/），用 Umbrel 显示的密码登录。
+
+  2. 在面板「应用」里装需要的应用，在「设备」里配对，设备上「设置 › 宿主」填面板给出的地址。
+
+  3. 外网访问在面板「外网」页开启（Cloudflare 快速隧道、我的隧道或 Tailscale Funnel），隧道只放行设备
+  接口 /v1，面板只在局域网可用。不要把端口映射到公网。
+
+
+  注意 / Notes:
+
+  - 局域网直连 HTTPS 用 18091 端口；要启用，需在 compose 的 LAN_ADDRESS 填 Umbrel 的局域网 IP。
+  不填时设备一直走外网路线。
+
+  - 书存在 ~/umbrel/app-data/meegosgift-treaderos-host/data/tomato/books。
+
+  - 支持 x86_64 和 arm64；镜像约 500 MB，加上缓存约 2 GB。
+
+
+  The app host for TreaderOS e-ink devices: it goes online, signs in, converts
+  pictures and packs content for the device. Includes the Tomato novel
+  downloader. Sign in to the panel with the password shown in Umbrel.
+developer: bidabrain
+website: https://bidabrain.github.io/treaderos/host.html
+submitter: meegosgift
+submission: https://github.com/bidabrain/meegos-umbrel-app-store
+repo: https://github.com/bidabrain/treaderos
+support: https://github.com/bidabrain/treaderos/issues
+gallery:
+  - https://bidabrain.github.io/treaderos/img/host/panel-apps.jpg
+  - https://bidabrain.github.io/treaderos/img/host/panel-pair.jpg
+  - https://bidabrain.github.io/treaderos/img/host/panel-tunnel.jpg
+releaseNotes: >-
+  Initial release in the MeegosGift App Store (ghcr.io/bidabrain/treaderos-host:latest
+  + zhongbai233/tomato-novel-downloader-webui:latest-musl).
+dependencies: []
+path: "/panel/"
+defaultUsername: ""
+deterministicPassword: true

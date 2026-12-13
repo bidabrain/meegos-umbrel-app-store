@@ -1,0 +1,60 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Format: <app-id>_<docker-service-name>_1
+      APP_HOST: meegosgift-treaderos-host_host_1
+      APP_PORT: 8090
+      # Devices call the device API /v1 after pairing; the panel has its own
+      # password (ADMIN_PASSWORD). Skip Umbrel's login.
+      PROXY_AUTH_ADD: "false"
+
+  host:
+    # Umbrel only pulls on install/update. To upgrade: `docker pull
+    # ghcr.io/bidabrain/treaderos-host:latest` and restart the app, or bump
+    # `version` in umbrel-app.yml so Umbrel offers an update.
+    image: ghcr.io/bidabrain/treaderos-host:latest
+    restart: on-failure
+    environment:
+      # Panel password = Umbrel-generated password (deterministicPassword).
+      ADMIN_PASSWORD: ${APP_PASSWORD}
+      # The entrypoint hands /data to this user, then drops root.
+      PUID: "1000"
+      PGID: "1000"
+      PORT: 8090
+      # LAN-direct HTTPS (device API only). The host also tells devices this
+      # port, so it must be the same inside and outside the container.
+      LAN_PORT: 18091
+      # LAN direct needs the Umbrel LAN IP here (e.g. 192.168.1.20); empty
+      # means devices always use the outside route (tunnel / Funnel).
+      LAN_ADDRESS: ""
+      TZ: Asia/Shanghai
+    ports:
+      - "18091:18091"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+
+  # Tomato downloader for the Tomato app. Only reachable inside Docker; the
+  # app's setting defaults to http://tomato-downloader:18423.
+  tomato-downloader:
+    image: zhongbai233/tomato-novel-downloader-webui:latest-musl
+    restart: on-failure
+    # Same user as the host: newer downloaders require config.yml to belong to
+    # the user running them.
+    user: "1000:1000"
+    depends_on:
+      - host
+    # Books go to /data/books (app-data/.../data/tomato/books).
+    working_dir: /data/books
+    # Newer downloaders require config.yml to be 600; tighten it, then run the
+    # image's own entrypoint.
+    entrypoint: ["sh", "-c", "chmod 600 /data/config.yml 2>/dev/null || true; exec /app/entrypoint.sh \"$$@\"", "entrypoint"]
+    command: ["--server", "--data-dir", "/data"]
+    environment:
+      TOMATO_WEB_ADDR: 0.0.0.0:18423
+      # From 2.5 the downloader accepts only listed host names.
+      TOMATO_WEB_ALLOWED_HOSTS: tomato-downloader
+      TZ: Asia/Shanghai
+    volumes:
+      - ${APP_DATA_DIR}/data/tomato:/data
